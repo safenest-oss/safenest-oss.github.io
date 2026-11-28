@@ -31,9 +31,6 @@
 #owlgame .zzz{animation:ow-zz 2s ease-in-out infinite alternate}
 @keyframes ow-zz{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(-8px)}}
 #owlgame .paint{position:absolute;width:0;height:0}
-#owlgame .twinkle{animation:ow-twinkle 1.8s ease-in-out infinite alternate}
-#owlgame .twinkle.d1{animation-delay:-.6s}#owlgame .twinkle.d2{animation-delay:-1.2s}
-@keyframes ow-twinkle{from{opacity:.35}}
 #owlgame .spread{animation:ow-spread .8s ease-out both}
 @keyframes ow-spread{from{transform:scale(.3,.7)}}
 #owlgame .pop-in{animation:ow-popin .45s ease-out 1 both}
@@ -42,4 +39,4 @@
 #owlgame .caption{margin:0 0 8px;background:var(--o-card);border:1px solid var(--o-line);border-radius:14px;padding:8px 14px;font-size:.9rem;text-align:center;min-height:3.6em;display:flex;flex-direction:column;justify-content:center;-webkit-user-select:text;user-select:text}
 #owlgame .caption small{color:var(--o-soft);font-size:.75rem}
 #owlgame .parents{margin:0 0 12px;font-size:.8rem;text-align:center;color:var(--o-soft)}
-@media (prefers-reduced-motion:reduce){#owlgame .idle,#owlgame .blink,#owlgame .wiggle,#owlgame .hop,#owlgame .zzz,#owlgame .spread,#owlgame .twinkle,#owlgame .hint .ring{animation:none}#owlgame .move{transition:none}}
+@media (prefers-reduced-motion:reduce){#owlgame .idle,#owlgame .blink,#owlgame .wiggle,#owlgame .hop,#owlgame .zzz,#owlgame .spread,#owlgame .hint .ring{animation:none}#owlgame .move{transition:none}}

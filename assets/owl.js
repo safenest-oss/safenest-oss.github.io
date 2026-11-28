@@ -138,57 +138,49 @@ const nest = `<ellipse cx="0" cy="22" rx="105" ry="22" fill="#6B4320"/>`;
 const nestFront = `<path d="M-108 18Q0 52 108 18Q95 62 0 62T-108 18Z" fill="#8A5A2B"/>` +
   ["M-112 24Q-24 66 100 16","M-98 16Q-4 60 114 26","M-94 44Q0 26 96 50","M-82 54Q10 32 106 32","M-106 36Q-34 70 74 58"]
   .map((d, i) => `<path d="${d}" fill="none" stroke="${i % 2 ? "#C08B52" : "#A06C38"}" stroke-width="7" stroke-linecap="round"/>`).join("");
-/* The Owl, drawn for this game. Two poses: sitting (owl) and with spread wings (flyingOwl). */
-const PALETTE = "magiczna";   // or "brazowa" (brown)
-const PALETTES = {
-  magiczna: { line:"#3B2377", body:["#B79CF2","#7C55CF"], plume:["#F9A8DC","#E263BE","#8E5FDB","#5BB8F2"], tuft:["#7C3AED","#EC72C4"], iris:["#312E81","#4F46E5","#67E8F9"], face:["#FFFDF8","#FBE8DA"] },
-  brazowa:  { line:"#4A2A1C", body:["#C69A7C","#8A5B43"], plume:["#EBC9A6","#C89470","#9C6A50","#704536"], tuft:["#6F4433","#BE8C6B"], iris:["#172554","#1D4ED8","#7DD3FC"], face:["#FFFCF4","#F8E4CC"] }
-};
-const C = PALETTES[PALETTE];
-const stops = list => list.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("");
-$("paint").innerHTML = `
-  <radialGradient id="ow-plume" gradientUnits="userSpaceOnUse" cx="0" cy="-8" r="165">${stops([[.18,C.plume[0]],[.42,C.plume[1]],[.68,C.plume[2]],[.95,C.plume[3]]])}</radialGradient>
-  <linearGradient id="ow-coat" x1="0" y1="0" x2="0" y2="1">${stops([[0,C.body[0]],[1,C.body[1]]])}</linearGradient>
-  <linearGradient id="ow-tuft" x1="0" y1="1" x2="0" y2="0">${stops([[0,C.tuft[1]],[1,C.tuft[0]]])}</linearGradient>
-  <radialGradient id="ow-face" cx=".5" cy=".4" r=".65">${stops([[.4,C.face[0]],[1,C.face[1]]])}</radialGradient>
-  <radialGradient id="ow-iris" cx=".5" cy=".62" r=".6">${stops([[.25,C.iris[0]],[.65,C.iris[1]],[1,C.iris[2]]])}</radialGradient>
-  <linearGradient id="ow-gold" x1="0" y1="0" x2="0" y2="1">${stops([[0,"#FDE68A"],[.45,"#FBBF24"],[1,"#EA7A0C"]])}</linearGradient>`;
+/* The Owl, drawn for this game. Two poses: sitting (owl) and with spread wings (flyingOwl).
+   Brand colours, wide feathered wings, two circles around the eyes. */
+const LINE = "#0B1B3F";
+$("paint").innerHTML = `<linearGradient id="ow-coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>`;
 
-// a feather from root (x,y) to tip (tx,ty), width w, with a light shaft
-function plume(x, y, tx, ty, w, fill = "url(#ow-plume)", light = 0) {
+// a feather from root (x, y) to tip (tx, ty), width w; "tip" colours the end, "fill" the rest
+function feather([x, y, tx, ty, w], fill, tip, notch) {
   const dx = tx - x, dy = ty - y, l = Math.hypot(dx, dy), nx = -dy / l * w / 2, ny = dx / l * w / 2;
-  const q = (t, k) => `${(x + dx * t + nx * k).toFixed(1)} ${(y + dy * t + ny * k).toFixed(1)}`;
-  const d = `M${x} ${y}C${q(.25, 1.25)} ${q(.92, 1.15)} ${tx} ${ty}C${q(.92, -1.15)} ${q(.25, -1.25)} ${x} ${y}Z`;
-  return `<path d="${d}" fill="${fill}" stroke="${C.line}" stroke-width="1.600" stroke-linejoin="round"/>`
-    + (light ? `<path d="${d}" fill="#fff" opacity="${light}"/>` : "")
-    + `<path d="M${q(.3, 0)}Q${q(.6, .18)} ${q(.86, 0)}" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".55"/>`;
+  const shape = e => {
+    const q = (t, k) => `${(x + dx * t * e + nx * k).toFixed(1)} ${(y + dy * t * e + ny * k).toFixed(1)}`;
+    return `M${x} ${y}C${q(.14, .9)} ${q(.58, 1.28)} ${q(.82, .86)}Q${q(.95, .5)} ${q(1, 0)}Q${q(.95, -.5)} ${q(.82, -.86)}C${q(.58, -1.28)} ${q(.14, -.9)} ${x} ${y}Z`;
+  };
+  return (tip ? `<path d="${shape(1)}" fill="${tip}"/><path d="${shape(.74)}" fill="${fill}"/>` : `<path d="${shape(1)}" fill="${fill}"/>`)
+    + `<path d="${shape(1)}" fill="none" stroke="${LINE}" stroke-width="2.200" stroke-linejoin="round"/>`
+    + (notch ? `<path d="M${x + dx * .66 + nx * .82} ${y + dy * .66 + ny * .82}L${x + dx * .57 + nx * .34} ${y + dy * .57 + ny * .34}" stroke="${LINE}" stroke-width="2" stroke-linecap="round"/>` : "")
+    + `<path d="M${x + dx * .22} ${y + dy * .22}L${x + dx * .64} ${y + dy * .64}" stroke="#BFDBFE" stroke-width="1.600" stroke-linecap="round" opacity=".8"/>`;
 }
-const star = (x, y, r, fill, delay) => `<path class="twinkle d${delay}" d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${fill}"/>`;
-const BODY = "M0 -54C26 -57 52 -44 57 -20L66 -13L58 -7L65 3L56 8C56 42 34 63 0 63C-34 63 -56 42 -56 8L-65 3L-58 -7L-66 -13L-57 -20C-52 -44 -26 -57 0 -54Z";
-const tufts = [1,-1].map(k => `<g transform="scale(${k} 1)">${plume(26,-40, 66,-74, 20, "url(#ow-tuft)")}${plume(20,-42, 48,-82, 18, "url(#ow-tuft)")}${plume(16,-44, 30,-70, 14, "url(#ow-tuft)", .15)}</g>`).join("");
-const eye = k => `<g transform="translate(${k * 22} -12)"><circle r="20" fill="url(#ow-iris)" stroke="${C.line}" stroke-width="2.500"/><circle cy="1" r="11.500" fill="#12102E"/>
-  <circle cx="-6" cy="-7" r="6" fill="#fff"/><circle cx="7" cy="7" r="2.800" fill="#fff"/><circle cx="-7" cy="8" r="1.400" fill="#fff" opacity=".8"/>
-  <path transform="scale(${k} 1)" d="M-17 -13Q0 -27 18 -11M16 -13l9 -6M19 -8l9 -2" fill="none" stroke="${C.line}" stroke-width="3" stroke-linecap="round"/></g>`;
-const feet = [-1,1].map(k => `<g transform="translate(${k * 17} 63)" fill="url(#ow-gold)" stroke="#9A4B0A" stroke-width="1.600"><ellipse cx="-8" cy="2" rx="5" ry="7.500" transform="rotate(25 -8 2)"/><ellipse cx="8" cy="2" rx="5" ry="7.500" transform="rotate(-25 8 2)"/><ellipse cy="4" rx="5.500" ry="8"/></g>`).join("");
-const body = `<path d="${BODY}" fill="url(#ow-coat)" stroke="${C.line}" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M-34 24Q-42 52 -14 60Q0 64 14 60Q42 52 34 24Q18 38 0 28Q-18 38 -34 24Z" fill="url(#ow-face)"/>
-  <path d="M-24 40q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0M-12 51q6 7 12 0q6 7 12 0" fill="none" stroke="${C.body[1]}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-  <path d="M0 -29C9 -47 52 -47 52 -12C52 18 26 32 0 32C-26 32 -52 18 -52 -12C-52 -47 -9 -47 0 -29Z" fill="url(#ow-face)"/>
-  ${eye(-1)}${eye(1)}
-  <g fill="#F472B6" opacity=".4"><ellipse cx="-35" cy="13" rx="9" ry="5"/><ellipse cx="35" cy="13" rx="9" ry="5"/></g>
-  <path d="M-9 4Q0 -3 9 4Q7 14 0 19Q-7 14 -9 4Z" fill="url(#ow-gold)" stroke="#9A4B0A" stroke-width="1.800" stroke-linejoin="round"/><ellipse cx="-3" cy="5" rx="2.600" ry="1.600" fill="#fff" opacity=".8"/>
-  ${star(0, -44, 6, "#fff", 0)}`;
-const folded = [1,-1].map(k => `<g transform="scale(${k} 1)">${plume(55,0, 66,48, 22)}${plume(51,8, 49,60, 20)}${plume(55,-2, 62,32, 18, "url(#ow-plume)", .18)}</g>`).join("");
+const feathers = (list, fill, tip, notch) => list.map(f => feather(f, fill, tip, notch)).join("");
+const both = inner => `<g>${inner}</g><g transform="scale(-1 1)">${inner}</g>`;
+
+const BODY = "M0 -56C36 -56 58 -30 58 6C58 42 34 63 0 63C-34 63 -58 42 -58 6C-58 -30 -36 -56 0 -56Z";
+const tufts = both(feathers([[24, -42, 66, -70, 20], [18, -44, 48, -80, 18]], "#2563EB", "#FBBF24"));
+const discs = (extra) => [-21, 21].map(x => `<circle cx="${x}" cy="-14" r="28" ${extra}/>`).join("");
+const face = discs(`fill="#FFF8E7" stroke="${LINE}" stroke-width="5"`) + discs(`fill="#FFF8E7"`);
+const eye = k => `<g transform="translate(${k * 20} -13)"><circle r="16" fill="#FBBF24" stroke="${LINE}" stroke-width="2.500"/><circle cy="1" r="10.500" fill="${LINE}"/>
+  <circle cx="4" cy="-4" r="4.200" fill="#fff"/><circle cx="-4" cy="5" r="1.800" fill="#fff"/></g>
+  <path d="M${k * 8} -35Q${k * 20} -41 ${k * 33} -34" fill="none" stroke="${LINE}" stroke-width="3" stroke-linecap="round"/>`;
+const beak = `<path d="M-8 2Q0 -4 8 2Q6 11 0 16Q-6 11 -8 2Z" fill="#F59E0B" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>`;
+const belly = `<ellipse cy="39" rx="29" ry="20" fill="#FFF8E7"/>
+  <path d="${[[-10,28],[10,28],[-18,38],[0,38],[18,38],[-10,48],[10,48]].map(([x, y]) => `M${x - 4.5} ${y}l4.500 4.500l4.500 -4.500`).join("")}" fill="none" stroke="#60A5FA" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>`;
+const feet = [-1, 1].map(k => `<g transform="translate(${k * 21} 63)" fill="#F59E0B" stroke="#92400E" stroke-width="1.800"><circle cx="-8" cy="2" r="5.500"/><circle cx="8" cy="2" r="5.500"/><circle cy="4" r="6"/></g>`).join("");
+const body = `<path d="${BODY}" fill="url(#ow-coat)" stroke="${LINE}" stroke-width="3"/>${face}${eye(-1)}${eye(1)}${beak}${belly}`;
+const folded = both(feathers([[56, -6, 74, 40, 21], [52, 2, 59, 54, 20]], "#2563EB", "#FBBF24") + feathers([[55, -10, 68, 22, 19]], "#60A5FA"));
 const owl = tufts + body + folded + feet;
 
-// a spread wing: three layers of feathers, long to short
-const WING = [[70,-52,126,-108,24],[76,-48,147,-86,26],[76,-42,151,-56,27],[72,-34,150,-24,28],[66,-24,141,8,29],[56,-14,124,38,29],[46,-4,104,62,29],[36,4,80,78,29],[26,10,54,90,29],[16,14,28,94,28]];
-const layerOf = (k, w, light) => WING.map(([x,y,tx,ty,wd]) => plume(x, y, +(x + (tx - x) * k).toFixed(1), +(y + (ty - y) * k).toFixed(1), wd * w, "url(#ow-plume)", light)).join("");
-const wing = layerOf(1, 1, 0) + layerOf(.64, .92, .1)
-  + `<path d="M22 -22C46 -34 54 -62 82 -62C96 -58 86 -30 66 -10C50 6 30 14 20 12Z" fill="url(#ow-plume)"/>` + layerOf(.34, .75, .24);
-const tail = [[-18,40,-52,100,26],[18,40,52,100,26],[-9,44,-26,112,26],[9,44,26,112,26],[0,44,0,116,28]].map(f => plume(...f)).join("");
-const sparkles = [[-132,-100,9,"#F472B6",1],[-96,-84,6,"#818CF8",2],[-48,-100,7,"#FBBF24",0],[52,-104,8,"#38BDF8",2],[98,-88,5,"#F472B6",0],[-150,40,7,"#38BDF8",0],[150,42,9,"#F472B6",1],[-104,94,6,"#FBBF24",2],[106,94,7,"#818CF8",1]].map(a => star(...a)).join("");
-const flyingOwl = `<g class="spread origin"><g>${wing}</g><g transform="scale(-1 1)">${wing}</g></g>${tail}${tufts}${body}${feet}${sparkles}`;
+// a spread wing: long flight feathers with amber tips under two rows of shorter ones
+const FLIGHT = [[92,-56,150,-92,21],[96,-52,156,-68,23],[96,-46,157,-40,24],[92,-40,150,-12,25],[84,-36,136,14,25],[73,-32,115,36,25],[60,-28,90,52,25],[47,-24,64,60,25],[34,-20,38,62,24]];
+const MIDDLE = [[88,-56,126,-50,17],[82,-52,116,-26,19],[72,-48,98,-4,20],[60,-42,76,10,20],[47,-36,54,18,20],[34,-30,34,18,18]];
+const SHORT = [[84,-60,108,-46,13],[72,-55,90,-30,15],[58,-48,69,-20,15],[43,-40,46,-14,14]];
+const wing = feathers(FLIGHT, "#2563EB", "#FBBF24", true) + feathers(MIDDLE, "#3B82F6") + feathers(SHORT, "#60A5FA")
+  + `<path d="M20 -42C46 -70 84 -82 122 -73C104 -68 94 -55 74 -49C54 -43 40 -30 28 -14Z" fill="#1D4ED8" stroke="${LINE}" stroke-width="2.500" stroke-linejoin="round"/>`;
+const tail = feathers([[-14, 44, -34, 92, 24], [14, 44, 34, 92, 24], [0, 44, 0, 100, 26]], "#2563EB", "#FBBF24");
+const flyingOwl = `<g class="spread origin">${both(wing)}</g>${tail}${tufts}${body}${feet}`;
 
 const ART = {
   balon:`<path d="M0 38q-12 14 3 26t-2 24" fill="none" stroke="#57534E" stroke-width="3"/><ellipse cy="-14" rx="46" ry="54" fill="#DC2626"/><path d="M-9 40h18l-9-9z" fill="#DC2626"/><ellipse cx="-17" cy="-36" rx="9" ry="16" fill="#FCA5A5" transform="rotate(30 -17 -36)"/>`,
