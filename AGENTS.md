@@ -27,6 +27,7 @@ Plain static HTML, one CSS file and one small script. No build step, no framewor
 | `/no-shorts/` | No Shorts project page (EN) |
 | `/about/`, `/pl/o-nas/` | About: what, how, who (EN, PL) |
 | `/guides/youtube-shorts-limit/`, `/pl/poradniki/limit-shorts-na-telefonie/` | Guide: Shorts limit on phones (EN, PL) |
+| `/no-shorts/safari/`, `/pl/no-shorts/safari/` | No Shorts for Safari on a Mac (EN, PL). The download button links to a fixed release asset (`.../releases/download/vX.Y.Z/no-shorts-safari-vX.Y.Z.zip`), so **update the version in the link and button text in both pages after each No Shorts release** |
 | `/assets/style.css`, `/assets/app.js` | Shared styles; simulator and calculator (language from `<html lang>`) |
 | `/assets/fonts/` | Self-hosted Inter (SIL OFL, see `OFL-NOTICE.txt`) |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `404.html` | Hosting files. Add every new page to `sitemap.xml` |
