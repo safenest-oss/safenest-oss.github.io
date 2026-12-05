@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>No Shorts dla Safari na Macu (ręcznie, tymczasowo) | SafeNest OSS</title>
+<meta name="description" content="Jak ręcznie dodać No Shorts do Safari na Macu: darmowa paczka, bez App Store, bez zbierania danych. To rozwiązanie tymczasowe, więc najpierw przeczytaj ograniczenia.">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:title" content="No Shorts dla Safari na Macu (ręcznie, tymczasowo) | SafeNest OSS">
+<meta property="og:description" content="Jak ręcznie dodać No Shorts do Safari na Macu: darmowa paczka, bez App Store, bez zbierania danych. To rozwiązanie tymczasowe, więc najpierw przeczytaj ograniczenia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://safenest-oss.org/pl/no-shorts/safari/">
+<meta property="og:image" content="https://safenest-oss.org/assets/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SafeNest OSS: małe, otwarte narzędzia dla bezpieczniejszego internetu dzieci i rodziców">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://safenest-oss.org/pl/no-shorts/safari/">
+<link rel="alternate" hreflang="en" href="https://safenest-oss.org/no-shorts/safari/">
+<link rel="alternate" hreflang="pl" href="https://safenest-oss.org/pl/no-shorts/safari/">
+<link rel="alternate" hreflang="x-default" href="https://safenest-oss.org/no-shorts/safari/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/pl/"><svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="SafeNest"><rect width="48" height="48" rx="12" fill="#2563eb"/><ellipse cx="24" cy="18" rx="6.5" ry="8" fill="#fbbf24"/><path d="M9 27 Q24 47 39 27" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><path d="M14 32 Q24 43 34 32" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/></svg><span>SafeNest <small>OSS</small></span></a>
+<nav class="nav" aria-label="Main"><a href="/pl/">Dla rodziców</a><a href="/pl/no-shorts/">No Shorts</a><a href="/pl/poradniki/limit-shorts-na-telefonie/">Poradniki</a><a href="/pl/o-nas/">O nas</a><a href="https://github.com/safenest-oss">GitHub</a><a class="lang" href="/no-shorts/safari/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main">
+
+<div class="article"><div class="wrap">
+<p class="crumbs"><a href="/pl/">SafeNest OSS</a> / <a href="/pl/no-shorts/">No Shorts</a> / Safari</p>
+<h1>No Shorts dla Safari na Macu</h1>
+<p class="lead">Ręczna, tymczasowa wersja dla rodziców, którzy używają Safari. Nie ma jej w App Store, a poniżej wyjaśniamy dlaczego.</p>
+<div class="callout"><p><strong>Przeczytaj najpierw:</strong> Safari usuwa rozszerzenie dodane w ten sposób po pewnym czasie. W naszym teście przetrwało zamknięcie Safari, ale po dwóch dniach go nie było. Zewnętrzne źródło podaje limit 24 godzin, czego nie potwierdziliśmy. Trzeba je dodać od nowa, gdy zniknie. Do codziennej ochrony dziecka polecamy <a href="/pl/no-shorts/">wersję do Chrome</a>.</p></div>
+<div class="row mt"><a class="btn lg" href="https://github.com/safenest-oss/no-shorts/releases/latest">Pobierz paczkę dla Safari</a><a class="btn lg ghost" href="/pl/no-shorts/">Wróć do No Shorts</a></div>
+<p>Paczka jest dołączona do każdego wydania na GitHubie jako <code>no-shorts-safari-vX.Y.Z.zip</code>. Otwórz najnowsze wydanie i pobierz ten plik. Jest dostępna od pierwszego wydania po v1.0.3.</p>
+
+<h2>Czego potrzebujesz</h2>
+<ul>
+<li>Maca z nowszą wersją Safari. W starszych systemach (np. Safari 16.6 na macOS Big Sur) Safari nie ma opcji dodania rozszerzenia z folderu i ta metoda nie działa.</li>
+<li>Safari na komputerze. Nie działa w Safari na iPhonie ani iPadzie.</li>
+<li>Kilku minut i zgody na zmianę ustawień Safari (zobacz uwagę o bezpieczeństwie poniżej).</li>
+</ul>
+
+<h2>Jak dodać</h2>
+<ol>
+<li><strong>Pobierz i rozpakuj</strong> paczkę. W środku są folder <code>no-shorts-safari</code> i krótka instrukcja <code>START-TUTAJ.html</code>. Dopóki korzystasz z rozszerzenia, zostaw folder tam, gdzie jest.</li>
+<li><strong>Włącz narzędzia dla programistów.</strong> W Safari otwórz <strong>Ustawienia → Zaawansowane</strong> i zaznacz <strong>Pokaż funkcje dla twórców stron internetowych</strong>.</li>
+<li><strong>Zezwól na niepodpisane rozszerzenia.</strong> Otwórz <strong>Ustawienia → Programista</strong> i zaznacz <strong>Zezwalaj na niepodpisane rozszerzenia</strong>.</li>
+<li><strong>Dodaj rozszerzenie.</strong> W tym samym miejscu kliknij <strong>Dodaj rozszerzenie tymczasowe…</strong> i wybierz folder <code>no-shorts-safari</code>.</li>
+<li><strong>Włącz je.</strong> Otwórz <strong>Ustawienia → Rozszerzenia</strong> i zaznacz <strong>No Shorts</strong>.</li>
+<li><strong>Daj mu dostęp do YouTube.</strong> Wejdź na youtube.com. Gdy Safari zapyta, wybierz <strong>Zawsze zezwalaj na tej witrynie</strong>, a nie „Zezwól na jeden dzień”. Dopóki tego nie zrobisz, Shorts pozostają widoczne.</li>
+</ol>
+<p>Polskie nazwy opcji w Safari podajemy orientacyjnie i nie wszystkie sprawdziliśmy na polskim systemie. Jeśli coś brzmi inaczej, szukaj opcji o tym samym znaczeniu.</p>
+<div class="callout"><p><strong>Uwaga o bezpieczeństwie:</strong> „Zezwalaj na niepodpisane rozszerzenia” pozwala Safari uruchamiać każde rozszerzenie dodane ręcznie. Wyłącz tę opcję, gdy skończysz, i dodawaj tylko rozszerzenia, którym ufasz. No Shorts jest otwarte, więc możesz przeczytać <a href="https://github.com/safenest-oss/no-shorts">kod</a> przed dodaniem.</p></div>
+
+<h2>Dlaczego jest dostępne w ten sposób?</h2>
+<p>Rozszerzenia do Safari dystrybuuje się zwykle przez Apple App Store. Wymaga to płatnego konta Apple Developer (99 USD rocznie) i osobnej aplikacji, która opakowuje rozszerzenie. SafeNest OSS to mały, społecznościowy projekt i na razie zdecydowaliśmy się tam nie publikować. Wolimy dać Ci otwarte pliki i uczciwy opis ograniczeń.</p>
+<p>To kompromis. Paczka jest darmowa, zawiera ten sam kod co wersja do Chrome i łatwo ją sprawdzić, ale Safari traktuje ją jak test programisty, więc nie zostaje zainstalowana na stałe. Jeśli stała, podpisana wersja stanie się realna, napiszemy o tym tutaj i w <a href="https://github.com/safenest-oss/no-shorts/issues">zgłoszeniach</a>.</p>
+
+<h2>Prywatność</h2>
+<p>Paczka dla Safari zawiera ten sam kod co rozszerzenie do Chrome: nie zbiera, nie zapisuje ani nie wysyła żadnych danych, nie wykonuje zapytań sieciowych i nie ma analityki. Przeczytaj <a href="https://github.com/safenest-oss/no-shorts/blob/main/PRIVACY.md">politykę prywatności</a>.</p>
+
+<h2>Uczciwe ograniczenia</h2>
+<ul>
+<li>Rozszerzenie jest tymczasowe i trzeba je dodać ponownie, gdy Safari je usunie. Dokładnego czasu nie znamy.</li>
+<li>Dziecko, które używa tego samego Maca i Safari, może je usunąć albo zmienić ustawienia programisty. Nie testowaliśmy, jak to działa z Czasem przed ekranem.</li>
+<li>Testowaliśmy na jednym nowszym Macu. Inne wersje Safari mogą działać inaczej, a mobilnego YouTube jeszcze nie obsługujemy.</li>
+<li>Tak jak wersja do Chrome, ukrywa Shorts. Nie sprawia, że YouTube jest bezpieczny i nie zastępuje rozmowy z dzieckiem.</li>
+</ul>
+<p>Coś nie działa? <a href="https://github.com/safenest-oss/no-shorts/issues">Napisz do nas</a> i podaj wersję macOS oraz Safari.</p>
+</div></div>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="about"><div class="logo"><svg width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="SafeNest"><rect width="48" height="48" rx="12" fill="#2563eb"/><ellipse cx="24" cy="18" rx="6.5" ry="8" fill="#fbbf24"/><path d="M9 27 Q24 47 39 27" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><path d="M14 32 Q24 43 34 32" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/></svg><span>SafeNest OSS</span></div><p>Małe, otwarte narzędzia, które czynią internet bezpieczniejszym dla dzieci i rodziców.</p><p class="fine">Ta strona nie używa cookies ani analityki.</p></div>
+<nav aria-label="Footer"><a href="https://github.com/safenest-oss">GitHub</a><a href="https://github.com/safenest-oss/no-shorts/blob/main/PRIVACY.md">Polityka prywatności</a><a href="https://github.com/safenest-oss/no-shorts/blob/main/LICENSE">Licencja MIT</a></nav>
+</div></footer>
+</body>
+</html>
