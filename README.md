@@ -21,6 +21,8 @@ Source of the SafeNest OSS website: <https://safenest-oss.org>
 | `/pl/gry/straznik-gniazda/` | Game for children (PL) |
 | `/games/feed-the-chick/` | Moving game for children (EN) |
 | `/pl/gry/nakarm-piskle/` | Moving game for children (PL) |
+| `/games/call-the-owl/` | Picture game for the youngest (EN) |
+| `/pl/gry/zawolaj-sowe/` | Picture game for the youngest (PL) |
 
 ## Contributing
 

@@ -30,6 +30,7 @@ Plain static HTML, one CSS file and one small script. No build step, no framewor
 | `/games/nest-guardian/`, `/pl/gry/straznik-gniazda/` | Children's game (EN, PL); `/assets/game.js` and `/assets/game.css`, language from `<html lang>` |
 | `/no-shorts/safari/`, `/pl/no-shorts/safari/` | No Shorts for Safari on a Mac (EN, PL). The download button links to a fixed release asset (`.../releases/download/vX.Y.Z/no-shorts-safari-vX.Y.Z.zip`), so **update the version in the link and button text in both pages after each No Shorts release** |
 | `/games/feed-the-chick/`, `/pl/gry/nakarm-piskle/` | Feed the Chick game (EN, PL); `/assets/chick.js` and `/assets/chick.css` |
+| `/games/call-the-owl/`, `/pl/gry/zawolaj-sowe/` | Call the Owl game (EN, PL); `/assets/owl.js` and `/assets/owl.css` |
 | `/assets/style.css`, `/assets/app.js` | Shared styles; simulator and calculator (language from `<html lang>`) |
 | `/assets/fonts/` | Self-hosted Inter (SIL OFL, see `OFL-NOTICE.txt`) |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `404.html` | Hosting files. Add every new page to `sitemap.xml` |
