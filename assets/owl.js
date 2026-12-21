@@ -60,7 +60,7 @@ const T = {
   recorded: "Voice generated with elevenlabs.io. No sound? Check the volume and silent mode.", silent: "There are no recordings yet: read the text under the picture aloud."
  }
 }[lang];
-const VOICE = {};   // recordings as base64, by sentence id; empty = a grown-up reads the text
+const VOICE = lang === "pl" ? (window.OWL_VOICE || {}) : {};   // Polish recordings as base64 (assets/owl-voice-pl.js); empty = a grown-up reads the text
 
 const NICE = ["balon","kotek","pilka"], ODD = ["przycisk","maska","sekret"];
 const $ = id => document.getElementById(id);
