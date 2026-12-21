@@ -30,6 +30,7 @@ img,svg{max-width:100%}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .nav a{font-size:16px;font-weight:500;color:var(--stone);text-decoration:none}
 .nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--pill);color:var(--amber-text);font-weight:700}
 .nav .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #cbd5e1;border-radius:10px;font-weight:600;color:var(--ink)}
 
 /* buttons, pills */

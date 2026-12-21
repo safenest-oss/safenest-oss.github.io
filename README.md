@@ -17,6 +17,8 @@ Source of the SafeNest OSS website: <https://safenest-oss.org>
 | `/pl/` | Landing page for parents (PL) |
 | `/pl/o-nas/` | About (PL) |
 | `/pl/poradniki/limit-shorts-na-telefonie/` | Guide (PL) |
+| `/games/` | Games hub, Play Nest (EN) |
+| `/pl/gry/` | Games hub, Gniazdo zabaw (PL) |
 | `/games/nest-guardian/` | Game for children (EN) |
 | `/pl/gry/straznik-gniazda/` | Game for children (PL) |
 | `/games/feed-the-chick/` | Moving game for children (EN) |
