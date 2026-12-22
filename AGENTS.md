@@ -27,6 +27,7 @@ Plain static HTML, one CSS file and one small script. No build step, no framewor
 | `/no-shorts/` | No Shorts project page (EN) |
 | `/about/`, `/pl/o-nas/` | About: what, how, who (EN, PL) |
 | `/guides/youtube-shorts-limit/`, `/pl/poradniki/limit-shorts-na-telefonie/` | Guide: Shorts limit on phones (EN, PL) |
+| `/games/`, `/pl/gry/` | Games hub "Play Nest" / "Gniazdo zabaw" (EN, PL); `/assets/hub.css`, images in `/assets/games/`. **Add every new game to both hub pages and to the sitemap** |
 | `/games/nest-guardian/`, `/pl/gry/straznik-gniazda/` | Children's game (EN, PL); `/assets/game.js` and `/assets/game.css`, language from `<html lang>` |
 | `/no-shorts/safari/`, `/pl/no-shorts/safari/` | No Shorts for Safari on a Mac (EN, PL). The download button links to a fixed release asset (`.../releases/download/vX.Y.Z/no-shorts-safari-vX.Y.Z.zip`), so **update the version in the link and button text in both pages after each No Shorts release** |
 | `/games/feed-the-chick/`, `/pl/gry/nakarm-piskle/` | Feed the Chick game (EN, PL); `/assets/chick.js` and `/assets/chick.css` |
