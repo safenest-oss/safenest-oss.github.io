@@ -124,7 +124,14 @@ function loadVoice() {
 }
 let vSrc = null, vSeq = 0;
 const vBuf = {};
-function vCtx() { const AC = window.AudioContext || window.webkitAudioContext; audio = audio || new AC(); if (audio.state === "suspended") audio.resume(); return audio; }
+let unlocked = false;
+function unlockAudio() {
+  // iPhone and iPad: without this, Web Audio follows the silent switch and the voice stays mute.
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* ignore */ }
+  if (unlocked) return; unlocked = true;
+  try { const a = new Audio("/assets/silence.wav"); a.setAttribute("playsinline", ""); const r = a.play(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ignore */ }
+}
+function vCtx() { unlockAudio(); const AC = window.AudioContext || window.webkitAudioContext; audio = audio || new AC(); if (audio.state !== "running") { try { audio.resume(); } catch (e) { /* ignore */ } } return audio; }
 function vGet(k) {
   if (!vBuf[k]) vBuf[k] = new Promise((ok, no) => {
     const raw = atob(window.PK_VOICE[k].split(",")[1]), u = new Uint8Array(raw.length);
@@ -149,7 +156,7 @@ function speak(keys, onEnd) {
       s.start();
     }).catch(() => { if (my === vSeq) next(i + 1); });
   };
-  loadVoice().then(() => { if (my === vSeq) next(0); }).catch(() => { if (onEnd) onEnd(); });
+  loadVoice().then(() => ctx.resume ? ctx.resume().catch(() => {}) : null).then(() => { if (my === vSeq) next(0); }).catch(() => { if (onEnd) onEnd(); });
 }
 const one = arr => arr[Math.floor(Math.random() * arr.length)];
 const SANTA = `<ellipse cx="86" cy="196" rx="62" ry="6" fill="#0B1B3F" opacity=".25"/>
