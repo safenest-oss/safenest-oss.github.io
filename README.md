@@ -23,6 +23,10 @@ Source of the SafeNest OSS website: <https://safenest-oss.org>
 | `/pl/gry/straznik-gniazda/` | Game for children (PL) |
 | `/games/feed-the-chick/` | Moving game for children (EN) |
 | `/pl/gry/nakarm-piskle/` | Moving game for children (PL) |
+| `/games/santas-sack/` | Christmas game: Santa's Sack (EN) |
+| `/pl/gry/worek-mikolaja/` | Christmas game: Worek Mikołaja (PL) |
+| `/games/check-the-presents/` | Christmas game: Check the Presents, with Santa's voice (EN) |
+| `/pl/gry/sprawdz-prezenty/` | Christmas game: Sprawdź prezenty, with Santa's voice (PL) |
 | `/games/call-the-owl/` | Picture game for the youngest (EN) |
 | `/pl/gry/zawolaj-sowe/` | Picture game for the youngest (PL) |
 
