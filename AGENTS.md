@@ -32,6 +32,8 @@ Plain static HTML, one CSS file and one small script. No build step, no framewor
 | `/no-shorts/safari/`, `/pl/no-shorts/safari/` | No Shorts for Safari on a Mac (EN, PL). The download button links to a fixed release asset (`.../releases/download/vX.Y.Z/no-shorts-safari-vX.Y.Z.zip`), so **update the version in the link and button text in both pages after each No Shorts release** |
 | `/games/feed-the-chick/`, `/pl/gry/nakarm-piskle/` | Feed the Chick game (EN, PL); `/assets/chick.js` and `/assets/chick.css` |
 | `/games/call-the-owl/`, `/pl/gry/zawolaj-sowe/` | Call the Owl game (EN, PL); `/assets/owl.js` and `/assets/owl.css` |
+| `/games/santas-sack/`, `/pl/gry/worek-mikolaja/` | Santa's Sack Christmas game (EN, PL); `/assets/santa-sack.js` and `/assets/santa-sack.css` |
+| `/games/check-the-presents/`, `/pl/gry/sprawdz-prezenty/` | Check the Presents Christmas game (EN, PL); `/assets/check-presents.js`, `/assets/check-presents.css`; Santa's voice in `/assets/santa-voice-en.js` and `/assets/santa-voice-pl.js`, loaded only when the child asks for it |
 | `/assets/style.css`, `/assets/app.js` | Shared styles; simulator and calculator (language from `<html lang>`) |
 | `/assets/fonts/` | Self-hosted Inter (SIL OFL, see `OFL-NOTICE.txt`) |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `404.html` | Hosting files. Add every new page to `sitemap.xml` |
