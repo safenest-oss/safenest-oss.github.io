@@ -27,6 +27,8 @@ Source of the SafeNest OSS website: <https://safenest-oss.org>
 | `/pl/gry/worek-mikolaja/` | Christmas game: Worek Mikołaja (PL) |
 | `/games/check-the-presents/` | Christmas game: Check the Presents, with Santa's voice (EN) |
 | `/pl/gry/sprawdz-prezenty/` | Christmas game: Sprawdź prezenty, with Santa's voice (PL) |
+| `/games/santas-delivery/` | Christmas game: Santa's Delivery (EN) |
+| `/pl/gry/dostawa-mikolaja/` | Christmas game: Dostawa Mikołaja (PL) |
 | `/games/call-the-owl/` | Picture game for the youngest (EN) |
 | `/pl/gry/zawolaj-sowe/` | Picture game for the youngest (PL) |
 

@@ -34,6 +34,7 @@ Plain static HTML, one CSS file and one small script. No build step, no framewor
 | `/games/call-the-owl/`, `/pl/gry/zawolaj-sowe/` | Call the Owl game (EN, PL); `/assets/owl.js` and `/assets/owl.css` |
 | `/games/santas-sack/`, `/pl/gry/worek-mikolaja/` | Santa's Sack Christmas game (EN, PL); `/assets/santa-sack.js` and `/assets/santa-sack.css` |
 | `/games/check-the-presents/`, `/pl/gry/sprawdz-prezenty/` | Check the Presents Christmas game (EN, PL); `/assets/check-presents.js`, `/assets/check-presents.css`; Santa's voice in `/assets/santa-voice-en.js` and `/assets/santa-voice-pl.js`, loaded only when the child asks for it |
+| `/games/santas-delivery/`, `/pl/gry/dostawa-mikolaja/` | Santa's Delivery Christmas game (EN, PL); `/assets/santa-delivery.js` and `/assets/santa-delivery.css` |
 | `/assets/style.css`, `/assets/app.js` | Shared styles; simulator and calculator (language from `<html lang>`) |
 | `/assets/fonts/` | Self-hosted Inter (SIL OFL, see `OFL-NOTICE.txt`) |
 | `CNAME`, `robots.txt`, `sitemap.xml`, `404.html` | Hosting files. Add every new page to `sitemap.xml` |
